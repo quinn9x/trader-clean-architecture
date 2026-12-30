@@ -1,0 +1,22 @@
+@apiURL = http://localhost:8080
+
+### ============================================================
+### CREATE STRATEGY
+### ============================================================
+
+### Create strategy - Success
+# @name createStrategy
+POST {{apiURL}}/v1/strategies HTTP/1.1
+content-type: application/json
+
+{
+  "name": "name strategy",
+  "description": "description for strategy"
+}
+
+### ============================================================
+### GET STRATEGY
+### ============================================================
+
+### Get strategy - Success
+GET {{apiURL}}/v1/strategies/{{createStrategy.response.body.strategy_id}} HTTP/1.1
